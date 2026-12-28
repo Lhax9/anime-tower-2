@@ -21,3 +21,4 @@ Questa è una base di prototipo: prima di un uso pubblico esteso servono ulterio
 - Durante il proprio turno si può proporre un personaggio oppure tentare di indovinare la categoria segreta dell'avversario.
 - L'avversario accetta o rifiuta la categoria proposta; se la accetta, la partita termina e viene mostrato il vincitore. Se la rifiuta, il turno passa all'altro giocatore.
 - Le proposte di personaggio mostrano nome, anime e immagine anche nella schermata di chi deve rispondere.
+- 
