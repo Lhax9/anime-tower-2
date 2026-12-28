@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root { color-scheme: dark; --bg:#090910; --panel:#12121d; --panel2:#191927; --line:#29283b; --muted:#a1a1b5; --purple:#9b6cff; --pink:#e879f9; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(ellipse at 50% -20%,#29204a 0%,var(--bg) 55%); color:#f7f5ff; font-family:'DM Sans',sans-serif; min-height:100vh; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+.shell { width:min(1100px,calc(100% - 36px)); margin:auto; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid #ffffff12; }
+.brand { font-family:'Space Grotesk'; font-weight:700; font-size:22px; letter-spacing:-.7px; }
+.brand span { color:var(--purple); }
+.pill { border:1px solid #7652bd66; background:#9b6cff18; color:#cbb5ff; border-radius:999px; padding:7px 12px; font-size:12px; }
+.hero { text-align:center; padding:68px 0 42px; }
+.eyebrow { color:#c3a9ff; text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:800; }
+h1 { font-family:'Space Grotesk'; font-size:clamp(42px,8vw,76px); line-height:1; letter-spacing:-4px; margin:16px 0; }
+h1 em { font-style:normal; background:linear-gradient(90deg,#a78bfa,#f0abfc); -webkit-background-clip:text; color:transparent; }
+.sub { color:var(--muted); font-size:16px; max-width:540px; line-height:1.6; margin:0 auto; }
+.panel { background:linear-gradient(145deg,#171625ee,#11111bee); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 20px 70px #0005; }
+.homegrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:760px; margin:0 auto; }
+h2 { font-family:'Space Grotesk'; margin:0 0 8px; font-size:20px; }
+.muted { color:var(--muted); font-size:13px; line-height:1.5; }
+.field { width:100%; margin-top:18px; padding:14px 15px; border-radius:12px; border:1px solid var(--line); background:#0b0b14; color:white; outline:none; }
+.field:focus { border-color:var(--purple); box-shadow:0 0 0 3px #9b6cff22; }
+.btn { border:0; color:white; font-weight:700; border-radius:12px; padding:13px 18px; background:linear-gradient(100deg,#8154e8,#b05ee8); box-shadow:0 8px 25px #8b5cf633; }
+.btn.secondary { background:#242337; border:1px solid #3b3855; box-shadow:none; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.full { width:100%; margin-top:12px; }
+.note { margin-top:20px; text-align:center; color:#77778d; font-size:12px; }
+.status { margin-top:14px; padding:12px 14px; border-radius:12px; background:#171729; color:#c7c3da; font-size:13px; }
+.roomhead { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.players { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+.player { background:#0d0d17; border:1px solid var(--line); border-radius:14px; padding:15px; }
+.player strong { display:block; margin-bottom:5px; }
+.dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#4ade80; margin-right:7px; }
+.gamegrid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; }
+.searchrow { display:flex; gap:10px; }
+.searchrow .field { margin-top:0; flex:1; min-width:0; }
+.results { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin-top:16px; }
+.character { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#0b0b14; }
+.character img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; background:#202033; }
+.character .info { padding:10px; }
+.character strong { display:block; font-size:13px; }
+.character small { color:var(--muted); display:block; margin-top:4px; font-size:11px; }
+.actions { display:flex; gap:6px; margin-top:9px; }
+.actions button { flex:1; border-radius:8px; padding:8px 5px; border:1px solid var(--line); background:#1b1b2b; color:#ddd; font-size:11px; }
+.actions button:first-child { color:#86efac; }
+.actions button:last-child { color:#fda4af; }
+.list { display:flex; flex-direction:column; gap:9px; margin-top:14px; }
+.listitem { display:flex; align-items:center; gap:10px; background:#0b0b14; border:1px solid var(--line); border-radius:12px; padding:9px; }
+.listitem img { width:42px; height:52px; border-radius:7px; object-fit:cover; }
+.listitem span { font-size:13px; font-weight:600; }
+.listitem small { display:block; color:var(--muted); font-weight:400; margin-top:3px; }
+@media(max-width:720px) { .homegrid,.gamegrid { grid-template-columns:1fr; } .hero { padding:48px 0 30px; } .panel { padding:20px; } h1 { letter-spacing:-2px; } .players { gap:8px; } }
+
+.mode-switch { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; }
+.mode { border:1px solid rgba(164,139,255,.28); background:rgba(255,255,255,.035); color:var(--text); border-radius:12px; padding:11px 15px; font:inherit; cursor:pointer; }
+.mode.active { background:rgba(151,112,255,.2); border-color:#a78bfa; box-shadow:0 0 0 1px rgba(167,139,250,.2) inset; }
+.mode:disabled { opacity:.42; cursor:not-allowed; }
+.proposal-character { display:flex; align-items:center; gap:18px; padding:14px; margin:14px 0 18px; border:1px solid rgba(164,139,255,.24); border-radius:16px; background:rgba(255,255,255,.035); max-width:520px; }
+.proposal-character img { width:104px; height:132px; object-fit:cover; border-radius:11px; background:#171525; }
+.proposal-character strong { display:block; font-size:1.15rem; }
+.proposal-character small { display:block; margin-top:6px; color:var(--muted); }
+.guess-card { display:inline-flex; padding:18px 20px; margin:10px 0 18px; border-radius:14px; border:1px solid rgba(164,139,255,.3); background:rgba(151,112,255,.12); }
+.history-icon { width:44px; height:54px; display:grid; place-items:center; border-radius:8px; background:rgba(151,112,255,.16); color:#c4b5fd; font-weight:800; }
+
+
+/* Decorative Nico Robin artwork in the empty background corner */
+.robin-decoration {
+  position: fixed;
+  right: max(14px, calc((100vw - 1420px) / 2));
+  bottom: 0;
+  width: clamp(92px, 13vw, 190px);
+  max-height: 34vh;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: .9;
+  pointer-events: none;
+  z-index: 0;
+}
+.shell { position: relative; z-index: 1; }
+@media (max-width: 720px) {
+  .robin-decoration { width: 82px; max-height: 20vh; right: 2px; opacity: .72; }
+}
+
+/* Popup di fine partita */
+.overlay { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:16px; background:#05050ad9; overflow:auto; }
+.result { width:min(420px,100%); text-align:center; }
+.result img { display:block; max-width:100%; max-height:48vh; margin:0 auto 16px; object-fit:contain; }
+.result-actions { display:flex; gap:10px; margin-top:16px; }
+.result-actions .btn { flex:1; }
